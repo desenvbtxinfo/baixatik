@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101014">
+<title>BaixaTik — Downloader de vídeos</title>
+<style>
+:root{color-scheme:dark;--bg:#101014;--panel:#191920;--line:#30303b;--text:#f7f7fb;--muted:#a5a5b5;--pink:#fe2c55;--cyan:#25f4ee}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 15% 0%,#30202c 0,transparent 42%),radial-gradient(ellipse at 90% 15%,#172c30 0,transparent 35%),var(--bg);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;color:var(--text);display:flex;flex-direction:column}
+header{padding:22px 5vw;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff12}.brand{font-size:1.25rem;font-weight:850;letter-spacing:-.04em}.brand span{color:var(--pink)}.pill{font-size:.75rem;color:var(--muted);border:1px solid var(--line);padding:7px 10px;border-radius:999px}
+main{width:min(720px,92vw);margin:clamp(45px,9vh,95px) auto 50px;flex:1}.eyebrow{color:var(--cyan);font-size:.78rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;text-align:center}h1{text-align:center;font-size:clamp(2.1rem,7vw,3.7rem);line-height:1.04;letter-spacing:-.055em;margin:15px 0}h1 span{background:linear-gradient(90deg,var(--pink),#ff7390);-webkit-background-clip:text;background-clip:text;color:transparent}.subtitle{text-align:center;color:var(--muted);line-height:1.65;max-width:520px;margin:0 auto 32px}
+.panel{background:#191920eF;border:1px solid var(--line);border-radius:22px;padding:clamp(18px,4vw,28px);box-shadow:0 25px 80px #0005}.field-label{display:block;font-size:.88rem;font-weight:700;margin-bottom:10px} .inputrow{display:flex;gap:10px}.inputrow input{flex:1;min-width:0;background:#101014;border:1px solid #3b3b48;border-radius:12px;padding:15px 14px;color:var(--text);font-size:1rem;outline:none}.inputrow input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #25f4ee20}.btn{border:0;border-radius:12px;background:linear-gradient(110deg,var(--pink),#ff4c78);color:white;font-weight:800;padding:0 19px;cursor:pointer;font-size:.95rem;min-height:50px;transition:transform .15s,opacity .15s}.btn:hover{transform:translateY(-1px)}.btn:disabled{opacity:.55;cursor:wait;transform:none}.hint{color:var(--muted);font-size:.8rem;line-height:1.5;margin:12px 2px 0}.status{display:none;margin-top:18px;padding:13px 14px;border-radius:12px;font-size:.9rem;line-height:1.5}.status.show{display:block}.status.error{background:#5b202b66;border:1px solid #a43b4d}.status.info{background:#173d3b66;border:1px solid #287b77}.result{display:none;margin-top:20px;padding-top:20px;border-top:1px solid var(--line)}.result.show{display:block}.result-inner{display:grid;grid-template-columns:120px 1fr;gap:16px;align-items:start}.cover{width:120px;aspect-ratio:9/16;object-fit:cover;border-radius:10px;background:#292932}.video-title{font-weight:750;line-height:1.4;margin:2px 0 8px}.meta{font-size:.82rem;color:var(--muted);margin-bottom:16px}.download{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;min-height:46px;padding:0 17px;border-radius:11px;background:var(--cyan);color:#071313;font-weight:850}.features{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}.feature{border:1px solid #ffffff12;border-radius:14px;padding:14px 12px;text-align:center;background:#ffffff04}.feature b{display:block;font-size:.86rem;margin:8px 0 4px}.feature small{color:var(--muted);font-size:.75rem;line-height:1.4}.ico{font-size:1.25rem}footer{text-align:center;padding:22px 5vw;color:#858592;font-size:.78rem;line-height:1.6;border-top:1px solid #ffffff10}footer a{color:#b8b8c7}
+@media(max-width:520px){.inputrow{flex-direction:column}.btn{width:100%}.features{grid-template-columns:1fr}.feature{display:flex;align-items:center;text-align:left;gap:12px}.feature b{margin:0 0 3px}.feature small{display:block}.result-inner{grid-template-columns:90px 1fr}.cover{width:90px}.download{width:100%;font-size:.85rem;padding:0 8px}}
+</style>
+</head>
+<body>
+<header><div class="brand">Baixa<span>Tak</span></div><div class="pill">Ferramenta para vídeos públicos</div></header>
+<main>
+  <div class="eyebrow">Rápido • Simples • Online</div>
+  <h1>Seu vídeo, <span>sem marca-d’água.</span></h1>
+  <p class="subtitle">Cole o link de um vídeo público do TikTok e tente gerar um link para baixar o arquivo.</p>
+  <section class="panel">
+    <label class="field-label" for="url">Link do vídeo do TikTok</label>
+    <div class="inputrow">
+      <input id="url" type="url" placeholder="https://www.tiktok.com/@perfil/video/..." autocomplete="url">
+      <button id="go" class="btn">Buscar vídeo</button>
+    </div>
+    <p class="hint">Funciona com links públicos compatíveis. Não informe sua senha do TikTok.</p>
+    <div id="status" class="status" role="status" aria-live="polite"></div>
+    <div id="result" class="result">
+      <div class="result-inner">
+        <img id="cover" class="cover" alt="Capa do vídeo">
+        <div>
+          <div id="title" class="video-title">Vídeo encontrado</div>
+          <div id="meta" class="meta"></div>
+          <a id="download" class="download" href="#" target="_blank" rel="noopener">Baixar vídeo</a>
+          <p class="hint">Se o download não começar, abra o link e use a opção de salvar do navegador.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div class="features">
+    <div class="feature"><div class="ico">🔗</div><div><b>Cole o link</b><small>Use a URL de um vídeo público.</small></div></div>
+    <div class="feature"><div class="ico">⚡</div><div><b>Gere o download</b><small>A disponibilidade depende do serviço externo.</small></div></div>
+    <div class="feature"><div class="ico">🛡️</div><div><b>Use com responsabilidade</b><small>Respeite direitos autorais e a privacidade.</small></div></div>
+  </div>
+</main>
+<footer>BaixaTik é um projeto demonstrativo independente, não afiliado ao TikTok.<br>Baixe apenas conteúdo que você criou ou tem autorização para guardar. A API externa pode mudar, limitar pedidos ou ficar indisponível.</footer>
+<script>
+const input=document.getElementById('url'), go=document.getElementById('go'), statusBox=document.getElementById('status'), result=document.getElementById('result');
+function status(message,type='info'){statusBox.textContent=message;statusBox.className='status show '+type}
+function validTikTokUrl(value){try{const u=new URL(value);return ['tiktok.com','www.tiktok.com','m.tiktok.com','vm.tiktok.com','vt.tiktok.com'].includes(u.hostname.toLowerCase()) || u.hostname.toLowerCase().endsWith('.tiktok.com')}catch{return false}}
+go.addEventListener('click',async()=>{
+ const url=input.value.trim(); result.classList.remove('show'); statusBox.className='status';
+ if(!url){status('Cole o link do vídeo antes de continuar.','error');input.focus();return}
+ if(!validTikTokUrl(url)){status('Esse link não parece ser do TikTok. Confira a URL e tente novamente.','error');return}
+ go.disabled=true;go.textContent='Buscando…';status('Consultando o serviço de processamento. Isso pode levar alguns segundos.');
+ try{
+   const endpoint='https://www.tikwm.com/api/?url='+encodeURIComponent(url);
+   const response=await fetch(endpoint,{method:'GET'});
+   if(!response.ok) throw new Error('O serviço externo respondeu com erro ('+response.status+').');
+   const json=await response.json();
+   if(json.code!==0 || !json.data) throw new Error(json.msg || 'Não foi possível obter o vídeo. Verifique se ele é público e se o link está correto.');
+   const d=json.data;
+   const videoUrl=d.play || d.wmplay || d.hdplay;
+   if(!videoUrl) throw new Error('O serviço não retornou um arquivo de vídeo disponível.');
+   document.getElementById('cover').src=d.cover || d.origin_cover || '';
+   document.getElementById('cover').style.display=(d.cover || d.origin_cover)?'block':'none';
+   document.getElementById('title').textContent=d.title || 'Vídeo do TikTok';
+   document.getElementById('meta').textContent=(d.author?.nickname ? 'Por '+d.author.nickname+' · ' : '')+(d.duration ? d.duration+' segundos' : 'Vídeo pronto para baixar');
+   const dl=document.getElementById('download');dl.href=videoUrl;dl.setAttribute('download','tiktok-video.mp4');
+   result.classList.add('show');status('Vídeo localizado. Use o botão abaixo para abrir ou baixar o arquivo.','info');
+ }catch(err){status('Não foi possível processar este link. '+(err.message||'Tente novamente mais tarde.')+' Se o erro continuar, a API externa pode estar indisponível ou ter alterado o acesso.','error')}
+ finally{go.disabled=false;go.textContent='Buscar vídeo'}
+});
+input.addEventListener('keydown',e=>{if(e.key==='Enter')go.click()});
+</script>
+</body>
+</html>
